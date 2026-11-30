@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "id": "2026-11-30",
+      "date": "2026-11-30",
+      "title": "LE SIGNAL. — LE SIGNAL. — Veille IA, no-code et vibe coding | Semaine du 23 au 30 novembre 2026",
+      "url": "/editions/2026-11-30.html",
+      "status": "validee",
+      "verifiedNews": true,
+      "articleCount": 3,
+      "validatedAt": "2026-11-30T20:44:00.995767+00:00",
+      "editoriallyReviewedAt": "2026-11-30T20:44:00.991131+00:00",
+      "validatedHtmlHash": "18f1e1e50ed5ffd34c1909b6f407ceb76844075ef6d194da61ec05dde77d57ed",
+      "validatedContentHash": "4eb9791e8c58d2052a8680e18866cc256e0e83b5c4ca0fabc497d317ae157fc6",
+      "editorialSchema": 2
+    },
+    {
       "id": "2026-11-16",
       "date": "2026-11-16",
       "title": "LE SIGNAL. — Agents de code et automatisations : les preuves avant le passage en production",
