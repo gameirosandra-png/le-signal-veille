@@ -85,7 +85,7 @@ def validate(edition, history, date):
     if edition["rubriques"].get("sandra", {}).get("approved"):
         raise ValueError("Une note personnelle requiert une approbation explicite.")
 
-def research(instruction, expected):
+def research(instruction, expected, require_search=True):
     model = os.environ.get("OPENAI_MODEL", "gpt-5.4-mini")
     request = urllib.request.Request(
         publish.API, data=json.dumps({
@@ -126,7 +126,7 @@ def research(instruction, expected):
                     if item.get("phase") != "commentary":
                         texts.append(part["text"])
                     urls.update(a.get("url", "") for a in part.get("annotations", []))
-    if not any(item["type"] == "web_search_call" and item.get("status") == "completed" for item in result["output"]):
+    if require_search and not any(item["type"] == "web_search_call" and item.get("status") == "completed" for item in result["output"]):
         raise ValueError("La recherche web n’a pas été exécutée.")
     evidence = set()
     for url in urls:
@@ -223,7 +223,25 @@ Les analyses individuelles et transversales doivent ensemble permettre 8 à 12 m
             print(f"Candidat {index} écarté : {error}")
         else:
             selected.append(article)
+    dropped = [a for a in candidates if a not in selected]
     draft["articles"] = selected
+    draft["date"] = str(date)
+    if dropped and selected:
+        # Les synthèses ont été écrites avec tous les candidats : sans réécriture, elles citent des sujets
+        # écartés et le contrôleur refuse toute l’édition (échecs des 23/11 et 07/12).
+        print(f"Réécriture des synthèses sans les {len(dropped)} sujet(s) écarté(s).")
+        rewritten, _ = research(master + """
+Réécris uniquement title, work et watch de l’édition pour qu’ils ne s’appuient QUE sur les articles retenus
+ci-dessous. Supprime toute mention, allusion ou conséquence des sujets écartés, et n’ajoute aucun fait absent
+des articles retenus. Garde le ton, la longueur et la structure attendus par le prompt. Retourne un objet JSON
+avec exactement title, work et watch (chaînes).
+""" + json.dumps({"articles retenus": selected, "sujets écartés": [
+            {k: a.get(k) for k in ("titre", "evenement", "acteur", "produit")} for a in dropped if isinstance(a, dict)],
+            "brouillon": {k: draft.get(k) for k in ("title", "work", "watch")}}, ensure_ascii=False),
+            ("title", "work", "watch"), require_search=False)
+        for key in ("title", "work", "watch"):
+            if isinstance(rewritten.get(key), str) and rewritten[key].strip():
+                draft[key] = rewritten[key]
     if not any(a["categorie"] == "Vibe Coding" or a.get("vibeCoding") is True for a in selected):
         draft.setdefault("vibeAbsent", "Aucun sujet de vibe coding retenu après le contrôle des candidats.")
     validate(draft, history, date)
