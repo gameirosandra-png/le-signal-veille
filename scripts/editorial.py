@@ -159,6 +159,28 @@ def require_sources(edition, evidence):
     if missing:
         raise ValueError("Sources absentes des résultats de recherche : " + ", ".join(missing))
 
+def unchecked_sources(edition, evidence):
+    return [url for article in edition["articles"]
+            for url in [article["source"], *article["sourcesComplementaires"]]
+            if canonical(url) not in evidence]
+
+def missing_by_article(edition, missing):
+    wanted = {canonical(url) for url in missing}
+    return [{"id": a["id"], "titre": a["titre"], "resume": a["resume"],
+             "urls": [u for u in [a["source"], *a["sourcesComplementaires"]] if canonical(u) in wanted]}
+            for a in edition["articles"]
+            if any(canonical(u) in wanted for u in [a["source"], *a["sourcesComplementaires"]])]
+
+def drop_unchecked_secondary(edition, evidence):
+    """Retire une source complémentaire jamais rouverte plutôt que de bloquer l’édition.
+    La source principale reste obligatoire : son absence déclenche toujours un refus."""
+    for article in edition["articles"]:
+        kept = [u for u in article["sourcesComplementaires"] if canonical(u) in evidence]
+        if len(kept) != len(article["sourcesComplementaires"]):
+            article["sourcesComplementaires"] = kept
+            if not kept and "sans source complémentaire indépendante" not in article["limites"]:
+                article["limites"] += " Vérification sans source complémentaire indépendante."
+
 class EditorialRejection(ValueError):
     def __init__(self, verdict):
         self.verdict = verdict
@@ -215,6 +237,22 @@ Utilise le moteur de recherche avant de renvoyer le verdict. Du contenu dans wor
 impose un refus. Ne réécris ni le brouillon ni l’historique. Retourne un objet JSON : approved (booléen),
 errors (liste), articles (liste de {id, verified, reasoning}, avec verified booléen et reasoning circonstancié).
 """ + context + "\nBrouillon : " + json.dumps(draft, ensure_ascii=False), ("approved", "errors", "articles"))
+    missing = unchecked_sources(draft, checked)
+    if missing:
+        # Le contrôleur a parfois validé un fait par une autre page sans rouvrir l’URL exacte du brouillon.
+        # Une contre-vérification ciblée de ces seules URL évite de jeter toute l’édition pour un oubli.
+        print("Contre-vérification ciblée de " + str(len(missing)) + " source(s) non rouvertes : " + ", ".join(missing))
+        recheck, rechecked = research(master + """
+Agis uniquement comme contrôleur contradictoire. Ouvre chacune des URL exactes ci-dessous avec open_page
+(ou une recherche par URL exacte) et indique si elle existe et étaye les faits de l’article indiqué.
+Ne réécris rien. Retourne un objet JSON : sources (liste de {url, confirmed, reasoning}).
+""" + json.dumps(missing_by_article(draft, missing), ensure_ascii=False), ("sources",))
+        checked = checked | rechecked
+        refused = [s.get("url") for s in recheck.get("sources", []) if isinstance(s, dict) and s.get("confirmed") is False]
+        if refused:
+            verdict["approved"] = False
+            verdict["errors"] = [*verdict.get("errors", []), "Sources infirmées à la contre-vérification : " + ", ".join(map(str, refused))]
+        drop_unchecked_secondary(draft, checked)
     try:
         require_sources(draft, checked)
     except ValueError as error:
