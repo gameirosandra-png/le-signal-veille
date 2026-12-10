@@ -2,6 +2,20 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "id": "2026-12-10",
+      "date": "2026-12-10",
+      "title": "LE SIGNAL. — LE SIGNAL. — Veille IA, no-code & vibe coding du 10 décembre 2026",
+      "url": "/editions/2026-12-10.html",
+      "status": "validee",
+      "verifiedNews": true,
+      "articleCount": 2,
+      "validatedAt": "2026-12-10T14:06:30.805920+00:00",
+      "editoriallyReviewedAt": "2026-12-10T14:06:30.801441+00:00",
+      "validatedHtmlHash": "079aa1a661f633d29c5e70868bc9e2e3b92912b20ce6d46f1155939e28f3c0c0",
+      "validatedContentHash": "eb48d97f8e4890b8f8059cb4074cb8f86edcf452b11e862d7fd5123e750db69e",
+      "editorialSchema": 2
+    },
+    {
       "id": "2026-11-30",
       "date": "2026-11-30",
       "title": "LE SIGNAL. — LE SIGNAL. — Veille IA, no-code et vibe coding | Semaine du 23 au 30 novembre 2026",

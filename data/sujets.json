@@ -235,6 +235,48 @@
       "inclusion": "Évolution de gouvernance et de coût directement liée aux usages de vibe coding en équipe.",
       "vibeCoding": true,
       "edition": "2026-11-30"
+    },
+    {
+      "id": "vercel-tinsel-alpha-2026-12-04",
+      "titre": "Vercel met Tinsel Alpha à disposition en stealth pour les workflows de code répétitifs",
+      "categorie": "Vibe Coding",
+      "angle": "Nouveautés et signaux faibles",
+      "acteur": "Vercel",
+      "produit": "Tinsel Alpha sur AI Gateway",
+      "evenement": "Mise à disposition d’un modèle orienté coding et agents, gratuit pendant la période stealth.",
+      "date": "2026-12-04",
+      "dateEvenement": "2026-12-04",
+      "source": "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
+      "sourcesComplementaires": [],
+      "resume": "Vercel annonce Tinsel Alpha sur AI Gateway comme preview stealth gratuite. Le modèle est présenté comme petit, rapide et adapté aux sous-tâches de code répétitives, aux appels d’outils et aux vérifications. L’éditeur le positionne pour des workflows multi-modèles : un modèle plus puissant planifie, Tinsel Alpha exécute les tâches ciblées. Vercel précise aussi qu’il ne prend pas en charge le Zero Data Retention.",
+      "impact": "C’est typiquement le genre de modèle qui peut intéresser une équipe de vibe coding plus qu’un usage conversationnel général. Il semble pensé pour de petites opérations de production : modifier un fichier, lancer un outil, vérifier un résultat, répéter. Pour PlayOff ou une base Supabase, cela peut être utile dans des tâches de maintenance ciblées. Mais le fait qu’il soit en stealth et sans ZDR le rend inadapté par défaut aux données sensibles ou aux flux soumis à des contraintes fortes de conformité. Le test pertinent est un POC mesuré sur des tâches répétitives, pas une migration immédiate d’un flux critique.",
+      "surveiller": "Vérifier s’il sort du mode stealth, s’il gagne le ZDR, et surtout si son comportement reste stable sur des tâches de code réelles. Mesurer aussi s’il réduit vraiment le nombre d’itérations humaines ou s’il génère simplement plus de micro-actions à relire.",
+      "statut": "Expérimental",
+      "limites": "Le modèle est nouveau, en preview stealth et explicitement sans Zero Data Retention. Les performances réelles restent à valider hors scénario de démonstration. Vérification sans source complémentaire indépendante.",
+      "inclusion": "Signal faible important pour les workflows d’édition de code assistée par agent.",
+      "vibeCoding": true,
+      "edition": "2026-12-10"
+    },
+    {
+      "id": "supabase-trusted-partner-access-2026-12-09",
+      "titre": "Supabase lance un programme d’accès sécurisé pour ses partenaires d’intégration",
+      "categorie": "Sécurité",
+      "angle": "Technique et recherche",
+      "acteur": "Supabase",
+      "produit": "Trusted Partner Program",
+      "evenement": "Ouverture d’un programme permettant aux partenaires d’accéder aux bases Supabase sans mot de passe utilisateur.",
+      "date": "2026-12-09",
+      "dateEvenement": "2026-12-09",
+      "source": "https://supabase.com/blog/secure-database-access-for-trusted-partners",
+      "sourcesComplementaires": [],
+      "resume": "Supabase annonce le Trusted Partner Program pour les intégrations qui doivent se connecter à une base PostgreSQL sans demander le mot de passe de l’utilisateur. L’objectif est de remplacer le chemin le plus simple mais le moins sûr par un mécanisme mieux encadré, reposant sur des accès approuvés et une revue. Les partenaires de lancement mentionnés sont Stripe, Stacksync, Grafana, PostgresAI et Dreambase. Le programme est invité uniquement au départ.",
+      "impact": "Le sujet compte pour les intégrations no-code et les outils d’automatisation qui manipulent des données de production. Le message de fond est important : l’accès technique ne doit pas passer par le partage du secret principal. Cela concerne directement les architectures où Make, des sync tools ou des observabilité products lisent une base. Pour une équipe produit, la bonne pratique devient plus nette : préférer un mécanisme encadré, documenté et réversible à un mot de passe réutilisé entre plusieurs outils. C’est un progrès de sécurité, mais aussi un signal de maturité du marché des connecteurs.",
+      "surveiller": "Vérifier quand le programme s’ouvre à d’autres partenaires, quelles intégrations sont acceptées et si le modèle d’accès devient plus simple pour les utilisateurs finaux. Contrôler aussi si cette approche remplace ou complète les connexions existantes dans vos outils.",
+      "statut": "Annoncé",
+      "limites": "Programme au lancement, en accès sur invitation. L’annonce ne signifie pas qu’un connecteur donné est déjà certifié ni qu’il est automatiquement disponible pour tous les utilisateurs. Vérification sans source complémentaire indépendante.",
+      "inclusion": "Évolution structurante pour les intégrations et les accès sécurisés aux backends Supabase.",
+      "vibeCoding": false,
+      "edition": "2026-12-10"
     }
   ]
 }
