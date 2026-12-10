@@ -233,7 +233,8 @@ Les analyses individuelles et transversales doivent ensemble permettre 8 à 12 m
         if dropped or remarks or any(not str(draft.get(k) or "").strip() for k in ("title", "work", "watch")):
             rewrite_synthesis(master, draft, dropped, remarks)
         if not any(a["categorie"] == "Vibe Coding" or a.get("vibeCoding") is True for a in draft["articles"]):
-            draft.setdefault("vibeAbsent", "Aucun sujet de vibe coding retenu après le contrôle des candidats.")
+            if not str(draft.get("vibeAbsent") or "").strip():
+                draft["vibeAbsent"] = "Aucun sujet de vibe coding retenu après le contrôle des candidats."
         validate(draft, history, date)
         verdict, faulty = control(master, context, draft)
         if verdict.get("approved") is True and verdict.get("errors") == [] and not faulty:
