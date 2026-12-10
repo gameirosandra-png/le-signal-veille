@@ -42,3 +42,27 @@ class EditorialSourceTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ControlTests(unittest.TestCase):
+    def test_unsupported_article_is_flagged_not_whole_edition(self):
+        draft = edition()
+        draft['articles'][0]['sourcesComplementaires'] = []
+        other = dict(draft['articles'][0], id='autre', source='https://example.org/autre')
+        draft['articles'].append(other)
+        verdict = {'approved': True, 'errors': [], 'articles': [
+            {'id': 'egress', 'verified': True, 'reasoning': 'ok'}, {'id': 'autre', 'verified': True, 'reasoning': 'ok'}]}
+        calls = []
+        def fake(instruction, expected, require_search=True):
+            calls.append(expected)
+            if expected == ('sources',):
+                return {'sources': [{'url': 'https://example.org/autre', 'confirmed': False}]}, set()
+            return verdict, {editorial.canonical('https://vercel.com/security/egress-firewall')}
+        original = editorial.research
+        editorial.research = fake
+        try:
+            result, faulty = editorial.control('', '{}', draft)
+        finally:
+            editorial.research = original
+        self.assertEqual(faulty, {'autre'})
+        self.assertFalse(result['approved'])
