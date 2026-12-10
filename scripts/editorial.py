@@ -214,15 +214,47 @@ Les analyses individuelles et transversales doivent ensemble permettre 8 à 12 m
     candidates = draft.get("articles")
     if not isinstance(candidates, list):
         raise ValueError("La recherche n’a pas fourni de liste d’articles.")
-    selected = []
+    selected, unopened = [], []
     for index, article in enumerate(candidates, start=1):
         try:
             validate_article(article, history + selected, date)
-            require_sources({"articles": [article]}, evidence)
         except (TypeError, ValueError) as error:
             print(f"Candidat {index} écarté : {error}")
+            continue
+        if unchecked_sources({"articles": [article]}, evidence):
+            unopened.append(article)
         else:
             selected.append(article)
+    if unopened:
+        # Le rédacteur cite parfois une page sans l’avoir ouverte : on la fait ouvrir avant d’écarter le sujet.
+        missing = unchecked_sources({"articles": unopened}, evidence)
+        print(f"Ouverture ciblée de {len(missing)} source(s) pour {len(unopened)} candidat(s).")
+        try:
+            recheck, rechecked = research(master + """
+Ouvre chacune des URL exactes ci-dessous avec open_page (ou une recherche par URL exacte) et indique si
+elle existe, date de la fenêtre demandée, et étaye les faits de l’article indiqué. Ne réécris rien.
+Retourne un objet JSON : sources (liste de {url, confirmed, reasoning}).
+""" + json.dumps(missing_by_article({"articles": unopened}, missing), ensure_ascii=False), ("sources",))
+        except ValueError as error:
+            recheck, rechecked = {"sources": []}, set()
+            print(f"Ouverture ciblée impossible : {error}")
+        refused = set()
+        for source in recheck.get("sources", []):
+            if isinstance(source, dict) and source.get("confirmed") is False and isinstance(source.get("url"), str):
+                try:
+                    refused.add(canonical(source["url"]))
+                except ValueError:
+                    continue
+        evidence = (evidence | rechecked) - refused
+        for article in unopened:
+            drop_unchecked_secondary({"articles": [article]}, evidence)
+            try:
+                validate_article(article, history + selected, date)
+                require_sources({"articles": [article]}, evidence)
+            except (TypeError, ValueError) as error:
+                print(f"Candidat « {article.get('titre', '?')} » écarté : {error}")
+            else:
+                selected.append(article)
     dropped = [a for a in candidates if a not in selected]
     draft["articles"] = selected
     draft["date"] = str(date)
@@ -350,6 +382,9 @@ def main():
     if os.environ.get("SIGNAL_TEST_MODE") != "1":
         publish_review(draft)
     print(f"{len(draft['articles'])} sujets revus pour le {date}.")
+    print("Titre : " + draft["title"])
+    for article in draft["articles"]:
+        print(f"  - [{article['categorie']}] {article['titre']} ({article['source']})")
 
 if __name__ == "__main__":
     main()
