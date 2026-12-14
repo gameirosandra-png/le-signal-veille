@@ -2,31 +2,39 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "id": "2026-12-14",
+      "date": "2026-12-14",
+      "title": "LE SIGNAL. — Ce qui change quand les agents commencent à travailler plus longtemps",
+      "url": "/editions/2026-12-14.html",
+      "status": "validee",
+      "verifiedNews": true,
+      "articleCount": 8,
+      "validatedAt": "2026-12-14T08:22:08+00:00",
+      "editoriallyReviewedAt": "2026-12-14T08:22:08+00:00",
+      "editorialSchema": 2
+    },
+    {
       "id": "2026-12-10",
       "date": "2026-12-10",
-      "title": "LE SIGNAL. — LE SIGNAL. — Veille IA, no-code & vibe coding du 10 décembre 2026",
+      "title": "LE SIGNAL. — Veille IA, no-code & vibe coding du 10 décembre 2026",
       "url": "/editions/2026-12-10.html",
       "status": "validee",
       "verifiedNews": true,
       "articleCount": 2,
       "validatedAt": "2026-12-10T14:06:30.805920+00:00",
       "editoriallyReviewedAt": "2026-12-10T14:06:30.801441+00:00",
-      "validatedHtmlHash": "079aa1a661f633d29c5e70868bc9e2e3b92912b20ce6d46f1155939e28f3c0c0",
-      "validatedContentHash": "eb48d97f8e4890b8f8059cb4074cb8f86edcf452b11e862d7fd5123e750db69e",
       "editorialSchema": 2
     },
     {
       "id": "2026-11-30",
       "date": "2026-11-30",
-      "title": "LE SIGNAL. — LE SIGNAL. — Veille IA, no-code et vibe coding | Semaine du 23 au 30 novembre 2026",
+      "title": "LE SIGNAL. — Veille IA, no-code et vibe coding | Semaine du 23 au 30 novembre 2026",
       "url": "/editions/2026-11-30.html",
       "status": "validee",
       "verifiedNews": true,
       "articleCount": 3,
       "validatedAt": "2026-11-30T20:44:00.995767+00:00",
       "editoriallyReviewedAt": "2026-11-30T20:44:00.991131+00:00",
-      "validatedHtmlHash": "18f1e1e50ed5ffd34c1909b6f407ceb76844075ef6d194da61ec05dde77d57ed",
-      "validatedContentHash": "4eb9791e8c58d2052a8680e18866cc256e0e83b5c4ca0fabc497d317ae157fc6",
       "editorialSchema": 2
     },
     {
@@ -39,8 +47,7 @@
       "articleCount": 5,
       "validatedAt": "2026-11-16T14:36:33.041121+00:00",
       "editoriallyReviewedAt": "2026-11-16T14:36:33.041121+00:00",
-      "validatedHtmlHash": "9b2963addad3824301d439f09084bf3bf173fcb9a46fcf8c28e4fa44450de760",
-      "validatedContentHash": "824c275d071a27b5cb340f5a96d83332906a9c7345855fb68ee1877a6cc7aa43"
+      "editorialSchema": 2
     },
     {
       "id": "2026-10-14",
@@ -52,8 +59,7 @@
       "articleCount": 3,
       "validatedAt": "2026-10-14T09:01:13.790567+00:00",
       "editoriallyReviewedAt": "2026-10-13T17:36:06.943165+00:00",
-      "validatedHtmlHash": "3848079d3917d8b03ae0f576be5b1a66e245957a41032b9bc32c2d16094bc35c",
-      "validatedContentHash": "d10c651031b82999ec6065a87e3cd0bfee871cf7b04125361715b4b49eb378f6"
+      "editorialSchema": 2
     },
     {
       "id": "2026-10-13",
@@ -64,10 +70,8 @@
       "verifiedNews": true,
       "articleCount": 3,
       "validatedAt": "2026-10-13T11:34:03.572425+00:00",
-      "validatedHtmlHash": "19745a410df06160610f5f732a31c6b86ee91588193b553a8f171187d181f2c0",
-      "validatedContentHash": "2015f72a12fc766b9e97eaa629a01a94cbf84cbfc95e5e3492efc6f35869687d",
-      "revisionValidatedAt": "2026-10-13T20:47:16+00:00",
-      "revisionNote": "Sommaire sous le signal, boutons de navigation et recherche globale à onglets séparée des cartes de l’édition. Validation éditoriale initiale conservée."
+      "editoriallyReviewedAt": "2026-10-13T20:47:16+00:00",
+      "editorialSchema": 2
     },
     {
       "id": "2026-10-12",
