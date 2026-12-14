@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LE SIGNAL. — Édition du 14 décembre 2026</title>
+<meta name="description" content="Veille IA, no-code et vibe coding — nouveautés vérifiées du 10 au 14 décembre 2026.">
+<link rel="canonical" href="https://le-signal-veille.vercel.app/editions/2026-12-14.html">
+<meta property="og:title" content="LE SIGNAL. — Édition du 14 décembre 2026">
+<meta property="og:description" content="Sept nouveautés distinctes, une mise à jour importante et leurs implications concrètes pour les builders.">
+<meta property="og:url" content="https://le-signal-veille.vercel.app/editions/2026-12-14.html">
+<meta name="theme-color" content="#173c34">
+<style>
+:root{--bg:#f7f3e9;--paper:#fffdf8;--ink:#173c34;--muted:#66766d;--line:#d9d4c7;--copper:#b56d52;--soft:#ece7da;--shadow:0 12px 35px rgba(31,53,43,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 Georgia,serif}
+body.dark{--bg:#16251e;--paper:#23372d;--ink:#f5eee2;--muted:#c0c8bc;--line:#456054;--soft:#30463b;--shadow:0 12px 35px rgba(0,0,0,.2)}
+a{color:var(--copper);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+button,input{font:inherit}button{cursor:pointer}
+#progress{height:4px;position:fixed;z-index:20;top:0;left:0;width:0;background:var(--copper)}
+.wrap{max-width:1120px;margin:auto;padding:0 26px}
+header{border-bottom:1px solid var(--line);padding:24px 0}
+.header-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font:700 25px/1 Georgia,serif;letter-spacing:-.06em}.brand span{color:var(--copper)}
+.header-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.btn,.tab,.search{border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:9px 14px}
+.btn:hover,.tab:hover{border-color:var(--copper)}
+.hero{padding:58px 0 42px;border-bottom:2px solid var(--ink)}
+.eyebrow,.tag{font:800 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--copper)}
+h1{font:400 clamp(46px,8vw,100px)/.97 Georgia,serif;letter-spacing:-.065em;max-width:1000px;margin:17px 0 20px}
+.deck{font:21px/1.5 Georgia,serif;max-width:760px;color:var(--muted)}
+.issue-meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;font:12px system-ui,sans-serif;color:var(--muted)}
+.toc{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px;font:13px system-ui,sans-serif}
+.toc a{color:var(--ink)}
+.section{padding:42px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h2{font:400 clamp(28px,4vw,42px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+h3{font:400 25px/1.15 Georgia,serif;margin:12px 0}
+.section-intro{max-width:700px;color:var(--muted);margin:8px 0 0}
+.filters{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);padding:13px 0;border-bottom:1px solid var(--line)}
+.filter-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tab{font:700 12px system-ui,sans-serif}.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1;min-width:190px;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--shadow);min-width:0}
+.card.featured{grid-column:1/-1}
+.card-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.status{font:800 10px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;color:var(--ink);background:var(--soft);border-radius:99px;padding:5px 9px}
+.status.update{background:#f2e3d8;color:#8c4c34}
+.meta{font:12px system-ui,sans-serif;color:var(--muted);margin:9px 0}
+.card p{margin:12px 0}.card details{border-top:1px solid var(--line);padding-top:12px;margin-top:15px}.card summary{cursor:pointer;color:var(--copper);font:700 13px system-ui,sans-serif}
+.save{border:0;background:transparent;color:var(--copper);font:700 12px system-ui,sans-serif;padding:4px}
+.card .source-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font:700 13px system-ui,sans-serif}
+.callout{background:var(--soft);border-left:3px solid var(--copper);padding:17px 20px;margin:22px 0;border-radius:0 8px 8px 0}
+.analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.analysis{padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.analysis h3{margin-top:0}
+.checklist{display:grid;gap:10px;padding:0;list-style:none}
+.checklist li{padding:12px 0;border-bottom:1px solid var(--line)}
+.checklist li:before{content:"→";color:var(--copper);font-weight:bold;margin-right:10px}
+.empty{display:none;padding:35px;text-align:center;color:var(--muted)}
+footer{padding:40px 0 60px;color:var(--muted);font:13px/1.7 system-ui,sans-serif}
+footer .brand{color:var(--ink);margin-bottom:12px}
+.small{font:12px/1.5 system-ui,sans-serif;color:var(--muted)}
+@media(max-width:720px){.wrap{padding:0 17px}.hero{padding:40px 0 30px}.grid,.analysis-grid{grid-template-columns:1fr}.card.featured{grid-column:auto}.deck{font-size:18px}.filters{position:relative}.section{padding:32px 0}}
+@media print{.filters,.header-actions,#progress,.save{display:none!important}body{background:white;color:#111}.card,.analysis{box-shadow:none;break-inside:avoid}.section{break-inside:avoid}.wrap{max-width:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header><div class="wrap header-row">
+<a class="brand" href="/" style="text-decoration:none;color:inherit">LE SIGNAL<span>.</span></a>
+<div class="header-actions"><a href="/archives.html">Archives</a><button class="btn" id="theme">◐ Mode nuit</button><button class="btn" onclick="window.print()">Imprimer / PDF ↗</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Journal indépendant · IA · No-code · Vibe coding</div>
+<h1>Ce qui change quand les agents commencent à travailler plus longtemps.</h1>
+<p class="deck">Cette semaine, les éditeurs ne se contentent plus d’ajouter des modèles. Ils améliorent la durée d’exécution, le choix automatique des modèles, la mémoire des flux temps réel et le contrôle des accès. Le sujet commun : rendre les systèmes plus capables sans perdre la maîtrise.</p>
+<div class="issue-meta"><span>ÉDITION N° 08 · 14 DÉCEMBRE 2026</span><span>Période : 10–14 décembre 2026</span><span>Lecture estimée : 9 minutes</span><span>7 nouveautés distinctes · 1 mise à jour importante</span></div>
+<nav class="toc"><a href="#faits">01 — Ce qui s’est passé</a><a href="#travail">02 — Pourquoi c’est important pour mon travail</a><a href="#suite">03 — Ce qu’il faut surveiller ensuite</a></nav>
+</section>
+<div class="filters"><div class="filter-row">
+<button class="tab active" data-filter="all">Tout</button>
+<button class="tab" data-filter="ia">IA & recherche</button>
+<button class="tab" data-filter="nocode">No-code</button>
+<button class="tab" data-filter="vibe">Vibe coding</button>
+<button class="tab" data-filter="reg">Réglementation</button>
+<button class="tab" data-filter="saved">☆ Favoris</button>
+<input class="search" id="search" type="search" placeholder="Rechercher dans l’édition…" aria-label="Rechercher dans l’édition">
+</div></div>
+<section class="section" id="faits">
+<div class="section-head"><div><div class="eyebrow">01 / Les faits</div><h2>Ce qui s’est passé</h2><p class="section-intro">Les sujets sont retenus pour leur nouveauté depuis l’édition du 10 décembre, leur source primaire et leur utilité concrète. Les annonces éditeurs ne sont pas traitées comme des preuves de performance indépendantes.</p></div><span class="small" id="count">8 dossiers</span></div>
+<div class="grid" id="stories">
+<article class="card featured" data-id="openai-gpt-6-3-astra-persistent-2026-12-11" data-cats="ia vibe">
+<div class="card-top"><span class="tag">IA & recherche · 11 décembre 2026</span><span class="status">Vérifié — documentation officielle</span></div>
+<h3>GPT-6.3 Astra arrive dans l’API, avec un mode de raisonnement persistant pouvant durer jusqu’à 24 heures</h3>
+<p>OpenAI a publié GPT-6.3 Astra dans les API Responses et Chat Completions. La documentation annonce aussi la compréhension audio directe, un outil vidéo permettant au modèle de sélectionner les segments à examiner, et un mode de raisonnement persistant en bêta. Ce dernier permet de confier un objectif au modèle, de le laisser utiliser des outils, vérifier son travail et reprendre une tentative pendant une fenêtre pouvant atteindre 24 heures.</p>
+<p><strong>Ce qui est réellement nouveau :</strong> on passe d’une requête de raisonnement longue à une exécution qui peut s’étaler, observer ses résultats et corriger sa trajectoire. Le mode persistant est expérimental : il demande une exécution en arrière-plan, un outil d’horloge et un paramètre de délai précis. Il ne faut pas le confondre avec une autonomie sans supervision.</p>
+<div class="meta">Statut : modèle disponible dans l’API ; raisonnement persistant en bêta. Les performances comparatives indépendantes ne sont pas établies par l’annonce.</div>
+<details><summary>Limites, coûts et points techniques</summary><p>OpenAI précise que le raisonnement persistant peut augmenter la consommation de jetons et le coût. La fenêtre de 24 heures est une limite maximale, pas une durée garantie. La fonctionnalité peut évoluer pendant la bêta. Il faut mesurer le coût complet, le nombre de relances, les erreurs et la qualité des vérifications sur un même jeu de tâches.</p></details>
+<div class="source-links"><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener">Changelog API ↗</a><a href="https://developers.openai.com/api/docs/guides/persistent-reasoning" target="_blank" rel="noopener">Documentation du raisonnement persistant ↗</a><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding" target="_blank" rel="noopener">Compréhension vidéo ↗</a></div>
+<button class="save" data-save="openai-gpt-6-3-astra-persistent-2026-12-11">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="github-copilot-decision-models-2026-12-12" data-cats="ia vibe">
+<div class="card-top"><span class="tag">IA & vibe coding · 12 décembre 2026</span><span class="status">Préversion publique</span></div>
+<h3>GitHub Copilot ajoute des modèles de décision pour classer et orienter les workflows</h3>
+<p>Les modèles de décision de Copilot répondent à des questions structurées — oui/non, choix multiple ou notation — avec des probabilités associées, en un seul passage. Ils visent les tâches de tri, de routage ou de scoring qui n’exigent pas une conversation complète. Le SDK peut envoyer jusqu’à 32 questions structurées dans une requête ; la CLI peut renvoyer du texte ou du JSONL.</p>
+<p><strong>Pourquoi c’est différent :</strong> une étape de classification devient un appel explicite et exploitable dans un script ou un agent, au lieu de détourner un échange conversationnel classique. La fonction est en préversion publique et n’apparaît pas dans les sélecteurs de modèles interactifs.</p>
+<details><summary>Limites et conditions</summary><p>Les probabilités ne sont pas une garantie de calibration ni une preuve de justesse. Ne pas utiliser ces sorties pour prendre seules une décision importante sur une personne ou une transaction. Commencer par un corpus annoté, mesurer faux positifs et faux négatifs, puis conserver une voie d’escalade humaine.</p></details>
+<div class="source-links"><a href="https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/" target="_blank" rel="noopener">Annonce GitHub du 12 décembre ↗</a></div>
+<button class="save" data-save="github-copilot-decision-models-2026-12-12">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="claude-code-vscode-terminal-context-2026-12-13" data-cats="vibe ia">
+<div class="card-top"><span class="tag">Vibe coding · 13 décembre 2026</span><span class="status">Annoncé — disponibilité conditionnelle</span></div>
+<h3>Claude Code peut maintenant lire le terminal intégré et les onglets ouverts dans VS Code</h3>
+<p>Dans son extension VS Code, Claude peut consulter les commandes récentes lancées dans le terminal intégré, leurs sorties et les fichiers ouverts dans les onglets. On peut ainsi demander pourquoi une compilation a échoué sans recopier manuellement les messages d’erreur.</p>
+<p><strong>Le changement concret :</strong> l’assistant dispose d’un contexte de travail plus proche de celui du développeur. Mais l’accès varie selon le mode de permissions : en Auto, Plan ou Bypass, certaines consultations peuvent ne pas déclencher de demande ; en Manual ou Accept edits, une demande est présentée. Des règles peuvent imposer l’approbation ou désactiver l’accès à l’historique du terminal et aux onglets.</p>
+<details><summary>Limites et sécurité</summary><p>La fonction n’est pas disponible dans certaines configurations, notamment chez des fournisseurs tiers ou lorsque la télémétrie est désactivée. L’historique du terminal peut contenir des chemins, des données client ou des secrets copiés par inadvertance. Avant activation sur un dépôt professionnel, vérifier les règles de permissions, nettoyer les commandes sensibles et éviter de placer des clés dans les prompts ou journaux.</p></details>
+<div class="source-links"><a href="https://claude.com/changelog/vs-code-reads-terminal-and-tabs" target="_blank" rel="noopener">Annonce Anthropic du 13 décembre ↗</a></div>
+<button class="save" data-save="claude-code-vscode-terminal-context-2026-12-13">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="airtable-auto-field-agents-2026-12-11" data-cats="nocode ia">
+<div class="card-top"><span class="tag">No-code & automatisation · 11 décembre 2026</span><span class="status">Déploiement progressif</span></div>
+<h3>Airtable remplace le modèle « Default » par « Auto » pour ses agents de champ</h3>
+<p>Le nouveau mode Auto choisit le modèle en fonction de la tâche, des outils disponibles et de sa complexité. Il concerne les Field Agents et les étapes « Generate with AI » dans les automatisations. Les agents déjà configurés sur un modèle précis ne changent pas ; seuls ceux restés sur Default basculent. Le même modèle est conservé pendant une exécution sur l’ensemble des enregistrements.</p>
+<p><strong>Disponibilité annoncée :</strong> le déploiement commence le 11 décembre pour Free et Teams. Pour Business et Enterprise, il commence le 21 décembre. Airtable indique que les crédits continuent d’être comptés selon le modèle réellement utilisé et le volume traité. L’éditeur anticipe des économies moyennes, mais aucun gain indépendant n’est démontré.</p>
+<details><summary>Ce qu’il faut tester</summary><p>Sur une copie de base, comparer Auto à un modèle fixé sur 10 à 20 enregistrements représentatifs : qualité, cohérence, crédits consommés et erreurs de format. Si le résultat alimente une formule ou une automatisation, vérifier les sorties avant de laisser le flux s’exécuter sans contrôle. Auto peut évoluer lorsque de nouveaux modèles sont ajoutés ; pour une tâche qui exige une reproductibilité stricte, conserver un modèle épinglé peut rester préférable.</p></details>
+<div class="source-links"><a href="https://www.airtable.com/articles/introducing-auto" target="_blank" rel="noopener">Annonce Airtable du 11 décembre ↗</a></div>
+<button class="save" data-save="airtable-auto-field-agents-2026-12-11">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="supabase-realtime-replay-ga-2026-12-11" data-cats="nocode vibe">
+<div class="card-top"><span class="tag">No-code / backend · 11 décembre 2026</span><span class="status">Disponibilité générale</span></div>
+<h3>Supabase Realtime Replay devient disponible en version générale</h3>
+<p>Supabase permet désormais de conserver et rejouer les messages Broadcast envoyés par WebSocket ou REST, et pas seulement ceux issus de la base. Les messages peuvent être conservés jusqu’à 72 heures ; un client qui rejoint un canal privé peut en récupérer jusqu’à 100. Une politique RLS dédiée contrôle qui a le droit de persister les messages, séparément de la politique de diffusion. Avec <code>ack: true</code>, l’application peut recevoir le résultat de l’écriture.</p>
+<p><strong>Cas d’usage :</strong> reprendre un fil d’événements après une déconnexion, donner du contexte à un utilisateur qui rejoint une session en cours ou rejouer les étapes d’une session multijoueur.</p>
+<details><summary>Prérequis et limites</summary><p>Replay et persist ne fonctionnent que sur des canaux privés. La rétention est limitée à 72 heures ; ce n’est pas un journal métier permanent. La fonction nécessite supabase-js 2.119.0 ou ultérieur, ou Realtime v2.180.0 en auto-hébergement. La sécurité dépend toujours des règles RLS et de la configuration du canal.</p></details>
+<div class="source-links"><a href="https://supabase.com/changelog/realtime-replay-ga" target="_blank" rel="noopener">Annonce et documentation Supabase ↗</a></div>
+<button class="save" data-save="supabase-realtime-replay-ga-2026-12-11">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="supabase-terraform-beta-2026-12-11" data-cats="nocode vibe">
+<div class="card-top"><span class="tag">No-code / infrastructure · 11 décembre 2026</span><span class="status">Bêta</span></div>
+<h3>Supabase reprend officiellement la maintenance de son fournisseur Terraform</h3>
+<p>Le fournisseur Terraform Supabase passe en bêta et est désormais maintenu par l’équipe SDK de Supabase. La version 1.12.0 est la première version publiée sous cette responsabilité. Il permet de décrire comme code des projets, paramètres, branches, clés API et Edge Functions. Les configurations existantes restent compatibles selon l’annonce ; Supabase réserve les changements cassants à une prochaine version majeure, sans date de sortie annoncée.</p>
+<p><strong>Pourquoi cela compte :</strong> l’infrastructure peut être versionnée et revue comme le code applicatif. Cela réduit les écarts entre environnements si l’équipe tient à jour ses fichiers d’état, ses variables et ses procédures de déploiement.</p>
+<details><summary>Prudence avant adoption</summary><p>Le statut bêta n’est pas une garantie de stabilité de production. Tester sur un projet de développement, contrôler le plan d’exécution Terraform et isoler les secrets de l’état et du dépôt. Ne pas lancer un apply sur le projet PlayOff de production sans revue humaine, sauvegarde et procédure de retour arrière.</p></details>
+<div class="source-links"><a href="https://supabase.com/changelog/supabase-terraform-provider-beta" target="_blank" rel="noopener">Annonce Supabase du 11 décembre ↗</a><a href="https://registry.terraform.io/providers/supabase/supabase/latest/docs" target="_blank" rel="noopener">Registre Terraform ↗</a></div>
+<button class="save" data-save="supabase-terraform-beta-2026-12-11">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="openai-text-watermarking-admin-api-2026-12-11" data-cats="reg ia">
+<div class="card-top"><span class="tag">Réglementation & gouvernance · 11 décembre 2026</span><span class="status">Fonction réservée aux organisations activées</span></div>
+<h3>OpenAI expose le réglage du filigranage textuel dans l’Admin API</h3>
+<p>Le changelog API du 11 décembre indique qu’une organisation disposant déjà de l’accès au filigranage textuel peut lire et modifier, avec une clé Admin API, les modèles dont les sorties sont filigranées. Les projets héritent du réglage de l’organisation, sauf dérogation au niveau du projet.</p>
+<p><strong>Ce que cela apporte :</strong> un contrôle centralisé, utile pour une organisation qui veut définir une politique de provenance sur les modèles pris en charge. La documentation de l’API précise que la fonction est réservée aux organisations activées ; une clé Admin valide ne suffit pas à obtenir l’accès.</p>
+<details><summary>Ce que cela ne prouve pas</summary><p>Un filigrane textuel n’est ni une preuve universelle d’origine ni une garantie de conformité complète à l’AI Act. L’article 50 distingue les obligations des fournisseurs et celles des déployeurs, et prévoit des cas d’application et exceptions précis. La fonction ne doit donc pas être présentée comme une solution automatique de conformité.</p></details>
+<div class="source-links"><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener">Changelog OpenAI du 11 décembre ↗</a><a href="https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/text_watermarking/methods/update/" target="_blank" rel="noopener">Référence Admin API ↗</a><a href="https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act" target="_blank" rel="noopener">FAQ officielle de la Commission sur l’article 50 ↗</a></div>
+<button class="save" data-save="openai-text-watermarking-admin-api-2026-12-11">☆ Ajouter aux favoris</button>
+</article>
+
+<article class="card" data-id="github-copilot-model-retirement-2026-12-14-update" data-cats="vibe ia">
+<div class="card-top"><span class="tag">Mise à jour importante · 14 décembre 2026</span><span class="status update">Échéance annoncée aujourd’hui</span></div>
+<h3>Copilot : six modèles doivent être retirés aujourd’hui, selon le calendrier annoncé en novembre</h3>
+<p>Ce n’est pas une nouvelle annonce : GitHub avait publié le calendrier le 13 novembre, sujet déjà inscrit dans le registre du numéro du 16 novembre. L’échéance annoncée est le 14 décembre pour Claude Fable 5, Claude Haiku 4.5, Gemini 3.8 Flash, Gemini 4 Argon, Grok 4.6 et Kimi K3. Des alternatives sont indiquées pour cinq modèles ; aucun successeur n’était indiqué pour Kimi K3 dans l’annonce consultée. Claude Haiku 4.5 reste une exception pour certains abonnements individuels annuels.</p>
+<p><strong>Ce qui change cette semaine :</strong> la date d’effet prévue arrive. À l’heure de vérification, nous n’avons pas de confirmation indépendante de l’exécution effective de chaque retrait dans chaque plan ou organisation.</p>
+<details><summary>Action à mener</summary><p>Contrôler les modèles utilisés dans les scripts, les tâches CLI, les paramètres d’organisation et les workflows de revue. Vérifier la disponibilité des remplaçants auprès de l’administrateur Copilot, puis rejouer un test connu avant de considérer la migration terminée.</p></details>
+<div class="source-links"><a href="https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/" target="_blank" rel="noopener">Annonce GitHub du 13 novembre ↗</a></div>
+<button class="save" data-save="github-copilot-model-retirement-2026-12-14-update">☆ Ajouter aux favoris</button>
+</article>
+</div>
+<p class="empty" id="empty">Aucun dossier ne correspond à cette recherche.</p>
+<div class="callout"><strong>Contrôle anti-redite :</strong> le registre et le catalogue des éditions précédentes ont été consultés. Les annonces Vercel Tinsel Alpha et Supabase Trusted Partner Access du 9 décembre, déjà publiées dans l’édition du 10 décembre, ne sont pas reprises. Le retrait des modèles Copilot est uniquement traité comme une mise à jour de calendrier, pas comme une nouveauté.</div>
+</section>
+
+<section class="section" id="travail">
+<div class="eyebrow">02 / Lecture métier</div><h2>Pourquoi c’est important pour mon travail</h2>
+<p class="section-intro">Le fil conducteur de cette édition : davantage d’automatisation devient possible, mais la qualité dépend de la capacité à limiter les droits, mesurer les coûts et conserver une source de vérité fiable.</p>
+<div class="analysis-grid">
+<div class="analysis"><h3>PlayOff : tester les agents sur des contraintes vérifiables</h3><p>Le raisonnement persistant d’OpenAI peut être intéressant pour vérifier un planning ou une migration complexe, mais il ne doit pas écrire directement dans les réservations. Créer une copie des données, définir les règles attendues (capacités, conflits, créneaux, délais), puis comparer chaque résultat à des tests déterministes. Une exécution de 24 heures peut coûter plus cher et ne garantit pas la correction.</p></div>
+<div class="analysis"><h3>Supabase : séparer les événements de l’état métier</h3><p>Realtime Replay peut améliorer la reprise d’une session et la continuité d’interface, mais les réservations, paiements et disponibilités doivent rester dans les tables métier avec leurs contraintes et RLS. Les messages conservés 72 heures sont un historique temporaire, pas la preuve durable d’une transaction. Pour PlayOff, tester la reconnexion d’un utilisateur et vérifier qu’il ne reçoit jamais les événements d’un autre canal.</p></div>
+<div class="analysis"><h3>Airtable : l’automatisation du choix du modèle n’élimine pas les tests</h3><p>Auto peut réduire les crédits sur les tâches simples, selon Airtable, mais le modèle retenu peut évoluer avec le temps. Sur une base opérationnelle, comparer quelques enregistrements réels anonymisés, vérifier les formats attendus et surveiller les crédits. Pour les tâches dont le résultat doit rester stable, épingler un modèle et versionner les consignes peut être plus judicieux.</p></div>
+<div class="analysis"><h3>Claude Code et Copilot : le contexte et les permissions deviennent le vrai sujet</h3><p>Lire le terminal accélère le diagnostic, mais expose potentiellement l’historique de commandes. Les modèles de décision peuvent accélérer un tri technique, mais leurs probabilités ne sont pas des décisions fiables sans mesure. Garder les permissions minimales, les validations humaines pour les actions sensibles et les tests automatisés avant fusion.</p></div>
+<div class="analysis"><h3>Terraform : reproductibilité contre complexité supplémentaire</h3><p>Le fournisseur Supabase peut aider à formaliser les environnements, les branches et les paramètres. En revanche, il ajoute un état Terraform à sécuriser et une discipline de revue. Commencer par un environnement de test, conserver les secrets hors du dépôt et inspecter les plans avant toute modification. Ne pas introduire Terraform uniquement parce que la bêta vient d’être annoncée.</p></div>
+<div class="analysis"><h3>OBM et opérations : le bon usage est le routage, pas la délégation aveugle</h3><p>Les modèles de décision et Airtable Auto sont pertinents pour classer des demandes, enrichir une fiche ou orienter une tâche vers le bon circuit. Ils ne doivent pas décider seuls d’un paiement, d’un refus client ou d’une action irréversible. Un bon workflow garde une trace de l’entrée, du résultat, de la règle appliquée et de la personne qui valide.</p></div>
+</div>
+<div class="callout"><strong>Comparatif rapide :</strong> Airtable Auto simplifie la sélection de modèle dans une base déjà organisée ; GitHub Copilot Decision Models cible les appels structurés dans des scripts et agents ; GPT-6.3 Astra avec raisonnement persistant vise les tâches longues et multi-étapes. Ces fonctions ne sont pas interchangeables : choisir selon la durée, le niveau de contrôle requis, les intégrations et le coût total observé.</div>
+</section>
+
+<section class="section" id="suite">
+<div class="eyebrow">03 / Le radar</div><h2>Ce qu’il faut surveiller ensuite</h2>
+<ul class="checklist">
+<li><strong>21 décembre — Airtable Business et Enterprise :</strong> début annoncé du déploiement d’Auto sur ces formules. Vérifier l’activation réelle et la consommation de crédits sur un petit lot avant de laisser les agents traiter des bases de production.</li>
+<li><strong>Supabase Realtime :</strong> vérifier la version du SDK, la disponibilité des clients utilisés et les politiques RLS nécessaires. Confirmer le comportement après déconnexion, expiration du TTL et tentative d’accès non autorisée.</li>
+<li><strong>Supabase Terraform :</strong> surveiller les changements de schéma du fournisseur, la feuille de route vers la disponibilité générale et les éventuelles migrations majeures. Aucune date de GA n’est annoncée.</li>
+<li><strong>GPT-6.3 Astra :</strong> mesurer la qualité et le coût du mode persistant sur une tâche bornée, en comparaison avec un raisonnement classique. La bêta et la consommation supplémentaire justifient un pilote limité.</li>
+<li><strong>Claude Code :</strong> vérifier les permissions disponibles dans la version installée et les différences selon le fournisseur de modèle. Contrôler que les sorties du terminal ne contiennent pas de secrets avant d’activer l’accès contextuel.</li>
+<li><strong>Copilot — échéance du 14 décembre :</strong> contrôler les modèles retirés et leurs remplaçants dans les environnements réellement utilisés. Le retrait de Kimi K3 mérite une vérification spécifique, car aucun successeur n’était indiqué dans l’annonce de novembre.</li>
+<li><strong>Réglementation :</strong> aucune nouvelle règle européenne ou française importante, publiée entre le 10 et le 14 décembre, n’a été retenue. L’article 50 de l’AI Act reste le repère à suivre : les obligations diffèrent selon que l’on est fournisseur ou déployeur et selon le contenu ou le type d’interaction. Le 2 décembre était la fin du délai transitoire de marquage pour certains systèmes déjà commercialisés avant le 2 août ; ce point est un rappel de contexte, pas une nouveauté de cette édition.</li>
+</ul>
+<div class="callout"><strong>À ne pas faire cette semaine :</strong> ne pas migrer une application vers un nouveau modèle sans jeu de tests ; ne pas traiter Realtime Replay comme un stockage transactionnel ; ne pas activer un accès d’agent plus large que nécessaire ; ne pas adopter Terraform en bêta sur la production sans environnement de répétition.</div>
+</section>
+</main>
+<footer><div class="wrap">
+<div class="brand">LE SIGNAL<span>.</span></div>
+<p>Veille IA, no-code et vibe coding · Édition du 14 décembre 2026.</p>
+<p>Méthode : détection, vérification des dates, consultation des sources primaires, comparaison au registre éditorial, analyse des limites et priorisation. Les affirmations de performance des éditeurs sont présentées comme telles ; aucune mesure indépendante n’a été inventée.</p>
+<p>Archives conservées dans le catalogue du journal. Les favoris et le mode nuit sont enregistrés localement dans le navigateur. Les liens sources nécessitent une connexion Internet.</p>
+<p><a href="/archives.html">Consulter les archives →</a></p>
+</div></footer>
+<script>
+(function(){
+const tabs=[...document.querySelectorAll('.tab')],cards=[...document.querySelectorAll('#stories .card')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty');
+let filter='all',saved=[];try{saved=JSON.parse(localStorage.getItem('signal-saved')||'[]')}catch(e){}
+function store(){try{localStorage.setItem('signal-saved',JSON.stringify(saved))}catch(e){}}
+function paint(){let n=0;cards.forEach(card=>{const cats=(card.dataset.cats||'').split(' '),isSaved=saved.includes(card.dataset.id);const match=(filter==='all'||(filter==='saved'?isSaved:cats.includes(filter)))&&card.textContent.toLocaleLowerCase('fr').includes(search.value.toLocaleLowerCase('fr'));card.hidden=!match;if(match)n++;const b=card.querySelector('[data-save]');if(b)b.textContent=isSaved?'★ Dans les favoris':'☆ Ajouter aux favoris'});count.textContent=n+' dossier'+(n>1?'s':'');empty.style.display=n?'none':'block'}
+tabs.forEach(t=>t.addEventListener('click',()=>{filter=t.dataset.filter;tabs.forEach(x=>x.classList.toggle('active',x===t));paint()}));
+search.addEventListener('input',paint);
+document.querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.save;saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store();paint()}));
+const theme=document.getElementById('theme');try{if(localStorage.getItem('signal-dark')==='1')document.body.classList.add('dark')}catch(e){}
+theme.addEventListener('click',()=>{document.body.classList.toggle('dark');try{localStorage.setItem('signal-dark',document.body.classList.contains('dark')?'1':'0')}catch(e){}});
+function progress(){const d=document.documentElement;const max=d.scrollHeight-innerHeight;document.getElementById('progress').style.width=(max>0?scrollY/max*100:0)+'%'}addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();paint();
+})();
+</script>
+</body></html>
