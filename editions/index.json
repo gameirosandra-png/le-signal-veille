@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "id": "2026-12-21",
+      "date": "2026-12-21",
+      "title": "LE SIGNAL. — Les agents de code changent d’échelle. Le vrai avantage se joue dans le contrôle.",
+      "url": "/editions/2026-12-21.html",
+      "status": "validee",
+      "verifiedNews": true,
+      "articleCount": 4,
+      "validatedAt": "2026-12-21T08:30:00+00:00",
+      "editoriallyReviewedAt": "2026-12-21T08:30:00+00:00",
+      "editorialSchema": 2
+    },
+    {
       "id": "2026-12-14",
       "date": "2026-12-14",
       "title": "LE SIGNAL. — Ce qui change quand les agents commencent à travailler plus longtemps",
