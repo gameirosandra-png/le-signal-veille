@@ -277,6 +277,87 @@
       "inclusion": "Évolution structurante pour les intégrations et les accès sécurisés aux backends Supabase.",
       "vibeCoding": false,
       "edition": "2026-12-10"
+    },
+    {
+      "id": "claude-mcp-skills-agent-proxy-2026-12-18",
+      "titre": "Claude Code : les Skills MCP passent en disponibilité générale, un proxy sécurisé arrive en bêta",
+      "categorie": "Vibe Coding",
+      "angle": "Nouveautés et signaux faibles",
+      "acteur": "Anthropic",
+      "produit": "Claude Code, MCP Skills et Agent Proxy",
+      "evenement": "Disponibilité générale des Skills MCP et bêta du proxy auto-hébergé",
+      "date": "2026-12-18",
+      "dateEvenement": "2026-12-18",
+      "source": "https://claude.com/changelog",
+      "sourcesComplementaires": [
+        "https://claude.com/changelog/proxy-for-self-hosted-claude-code",
+        "https://code.claude.com/docs/en/changelog"
+      ],
+      "statut": "Vérifié",
+      "resume": "Anthropic rend généralement disponibles les Skills fournis par des serveurs MCP et ouvre en bêta un proxy auto-hébergé pour les organisations Team et Enterprise utilisant leurs propres runners. Le proxy ajoute les identifiants internes aux requêtes autorisées sans remettre directement ces identifiants à l’agent.",
+      "limites": "Le proxy reste en bêta, nécessite Claude Tag et est réservé aux organisations éligibles. Certaines données de session transitent encore vers Anthropic ; des règles réseau sont nécessaires pour empêcher le contournement du proxy.",
+      "impact": "Pour les workflows Claude Code, les Skills peuvent standardiser les procédures d’accès aux outils. Le proxy mérite une étude en environnement d’entreprise, mais ne doit pas être assimilé à une isolation complète. Garder les secrets hors du contexte agent, limiter les droits et journaliser les appels.",
+      "surveiller": "Vérifier la couverture des requêtes, les données transmises, les contrôles réseau et les plans éligibles avant tout pilote.",
+      "edition": "2026-12-21"
+    },
+    {
+      "id": "perplexity-engineering-2026-12-17",
+      "titre": "Perplexity for Engineering : un agent de code qui change de modèle sans perdre le fil",
+      "categorie": "Vibe Coding",
+      "angle": "Nouveautés et signaux faibles",
+      "acteur": "Perplexity",
+      "produit": "Perplexity for Engineering",
+      "evenement": "Lancement d’un agent de programmation multi-modèles et multi-environnements",
+      "date": "2026-12-17",
+      "dateEvenement": "2026-12-17",
+      "source": "https://www.perplexity.ai/fr/hub/blog/introducing-perplexity-for-engineering",
+      "sourcesComplementaires": [
+        "https://www.perplexity.ai/help-center/fr/articles/2026121702-quest-ce-que-perplexity-for-engineering"
+      ],
+      "statut": "Annoncé",
+      "resume": "L’agent peut écrire, tester et relire du code sur Mac, machine distante ou cloud. L’utilisateur peut changer de modèle au fil d’une session en conservant le contexte, ou associer deux modèles pour produire et relire le code.",
+      "limites": "Disponible via l’application Mac et le CLI macOS/Linux sur les offres Pro, Max et Enterprise comprenant Computer ; les sessions consomment l’usage Computer du forfait. Le déploiement Enterprise est progressif. Les benchmarks cités sont ceux de Perplexity.",
+      "impact": "Comparer l’outil à Claude Code et Copilot sur un ticket identique, en mesurant tests passés, défauts, reprises humaines, coût total et reproductibilité. Les machines connectées exposent leurs fichiers, outils et réseau : limiter les autorisations.",
+      "surveiller": "Les limites d’usage Computer, l’extension aux environnements Windows et les garanties d’isolation des appareils connectés.",
+      "edition": "2026-12-21"
+    },
+    {
+      "id": "gemini-helium-2026-12-18",
+      "titre": "Gemini Helium vise les tâches fréquentes : moins de jetons, davantage de sous-agents",
+      "categorie": "IA",
+      "angle": "Technique et recherche",
+      "acteur": "Google DeepMind",
+      "produit": "Gemini Helium",
+      "evenement": "Lancement d’un modèle optimisé pour les workflows à volume élevé et les sous-agents parallèles",
+      "date": "2026-12-18",
+      "dateEvenement": "2026-12-18",
+      "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "sourcesComplementaires": [],
+      "statut": "Annoncé",
+      "resume": "Google présente Gemini Helium pour les tâches fréquentes, les appels d’outils et les sous-agents parallèles. Google indique plus de 40 % de jetons de sortie en moins que Gemini Hydrogen à son niveau de réflexion par défaut, et une baisse estimée de 20 à 30 % du coût de codage à réflexion moyenne dans ses tests internes.",
+      "limites": "Les gains de coût et de vitesse sont annoncés par Google et dépendent du niveau de réflexion, du harnais, des tâches et de la méthode. Tarif API annoncé : 1,50 $/million de jetons entrants et 7,50 $/million sortants ; contexte annoncé de 1 million de jetons.",
+      "impact": "Candidat pour les sous-tâches de PlayOff : analyse d’erreur, corrections ciblées, tests et recherches de code. Reproduire un test sur un dépôt identique et comparer le coût par tâche réussie, reprises comprises.",
+      "surveiller": "Mesurer les coûts réels, la qualité des correctifs et les régressions sur un jeu de tâches reproductible.",
+      "edition": "2026-12-21"
+    },
+    {
+      "id": "github-copilot-computer-use-2026-12-15",
+      "titre": "GitHub Copilot peut manipuler des applications dans ses sessions cloud",
+      "categorie": "Vibe Coding",
+      "angle": "Technique et recherche",
+      "acteur": "GitHub",
+      "produit": "GitHub Copilot computer use",
+      "evenement": "Ajout de l’utilisation d’ordinateur aux sessions cloud Copilot",
+      "date": "2026-12-15",
+      "dateEvenement": "2026-12-15",
+      "source": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/",
+      "sourcesComplementaires": [],
+      "statut": "Annoncé",
+      "resume": "Copilot peut lancer, tester et déboguer des applications dans son bac à sable cloud, interagir avec des applications de bureau et le navigateur préinstallé, puis partager captures et vidéos pour revue.",
+      "limites": "La capture visuelle ne prouve pas la couverture fonctionnelle ni l’absence de régression. L’accès varie selon les surfaces et plans ; aucun tarif spécifique à la fonction n’est donné dans l’annonce.",
+      "impact": "Utile pour contrôler le rendu de prototypes et automatiser une partie de la vérification visuelle. Conserver des tests fonctionnels, vérifier les permissions et ne pas traiter une capture comme une preuve de qualité suffisante.",
+      "surveiller": "La disponibilité selon les plans, les surfaces compatibles et les moyens de reproduire les tests visuels.",
+      "edition": "2026-12-21"
     }
   ]
 }
