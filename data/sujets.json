@@ -358,6 +358,123 @@
       "impact": "Utile pour contrôler le rendu de prototypes et automatiser une partie de la vérification visuelle. Conserver des tests fonctionnels, vérifier les permissions et ne pas traiter une capture comme une preuve de qualité suffisante.",
       "surveiller": "La disponibilité selon les plans, les surfaces compatibles et les moyens de reproduire les tests visuels.",
       "edition": "2026-12-21"
+    },
+    {
+      "id": "claude-56-2026-12-21",
+      "titre": "Claude Opus 5.6 et Sonnet 5.6 : progrès annoncés en code et travail visuel",
+      "categorie": "IA",
+      "angle": "Nouveautés et signaux faibles",
+      "acteur": "Anthropic",
+      "produit": "Claude Opus 5.6 et Claude Sonnet 5.6",
+      "evenement": "Annonce de deux modèles pour programmation, analyse et conception",
+      "date": "2026-12-21",
+      "dateEvenement": "2026-12-21",
+      "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sourcesComplementaires": [
+        "https://www.reuters.com/technology/anthropic-launches-claude-56-models-with-tighter-safeguards-2026-12-21/"
+      ],
+      "statut": "Annoncé",
+      "resume": "Anthropic annonce Opus 5.6 pour les tâches complexes de programmation, d’analyse et de conception, et Sonnet 5.6 pour le travail quotidien à volume élevé. L’éditeur met en avant une meilleure lecture des sources, davantage de vérifications et des progrès en vision et compréhension spatiale. Les prix par jeton sont annoncés comme inchangés par rapport aux prédécesseurs respectifs.",
+      "limites": "Les exemples et benchmarks du fournisseur ne sont pas une validation indépendante. Les garde-fous renforcés sur certains domaines à risque peuvent refuser des requêtes légitimes. Vérifier rétention et conditions API avant d’envoyer des données client.",
+      "impact": "Pour PlayOff, utiliser le modèle pour proposer une interface ou expliquer une capture, mais garder les tests, les assertions métier et la revue humaine comme critères d’acceptation.",
+      "surveiller": "Mesurer les résultats sur un ticket identique, les tests réellement passés, les défauts introduits, les reprises humaines et le coût complet.",
+      "inclusion": "Nouveau jalon important pour le code assisté par IA et les usages multimodaux ; confirmé par la source primaire et Reuters.",
+      "vibeCoding": true,
+      "edition": "2026-12-28"
+    },
+    {
+      "id": "kimi-k32-vercel-2026-12-25",
+      "titre": "Kimi K3.2 Flash arrive dans Vercel AI Gateway",
+      "categorie": "IA",
+      "angle": "Nouveautés et signaux faibles",
+      "acteur": "Moonshot AI et Vercel",
+      "produit": "Kimi K3.2 Flash sur Vercel AI Gateway",
+      "evenement": "Lancement de Kimi K3.2 Flash puis ajout au catalogue AI Gateway",
+      "date": "2026-12-25",
+      "dateEvenement": "2026-12-25",
+      "source": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+      "sourcesComplementaires": [
+        "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "https://www.siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work/"
+      ],
+      "statut": "Vérifié",
+      "resume": "Moonshot lance son premier modèle Flash, axé sur la rapidité et les tâches courantes, avec une fenêtre de contexte annoncée d’un million de jetons et des entrées image et vidéo. Vercel l’ajoute à AI Gateway le 25 décembre. Tarifs publiés par Vercel : 0,30 dollar par million de jetons entrants, 1,20 dollar par million sortants et 0,006 dollar par million de jetons entrants mis en cache.",
+      "limites": "L’API Moonshot et les poids étaient annoncés comme prochaines étapes. Moonshot indique que K3.1 Pro reste plus fort sur les tâches difficiles. Les tarifs par jeton ne constituent pas une mesure du coût par tâche terminée.",
+      "impact": "Candidat pour les sous-tâches fréquentes et bornées. Imposer format et longueur ; borner le répertoire de travail et activer un bac à sable pour le code agentique.",
+      "surveiller": "Vérifier l’ouverture de l’API Moonshot et des poids, les limites de débit et le coût total par tâche, relances comprises.",
+      "inclusion": "La combinaison du lancement et de son intégration Vercel est nouvelle depuis l’édition précédente et ouvre une voie d’essai via AI Gateway.",
+      "vibeCoding": true,
+      "edition": "2026-12-28"
+    },
+    {
+      "id": "tencent-hy41-2026-12-24",
+      "titre": "Tencent Hy4.1 Flash cible les tâches de bureau et l’usage de l’ordinateur",
+      "categorie": "IA",
+      "angle": "Technique et recherche",
+      "acteur": "Tencent Hunyuan",
+      "produit": "Hy4.1 Flash",
+      "evenement": "Publication du modèle Hy4.1 Flash",
+      "date": "2026-12-24",
+      "dateEvenement": "2026-12-24",
+      "source": "https://hunyuan.tencent.com/model/hy-model",
+      "sourcesComplementaires": [
+        "https://developer.cloud.tencent.com/article/2820650?policyId=1004"
+      ],
+      "statut": "Annoncé",
+      "resume": "Tencent publie Hy4.1 Flash avec contexte annoncé d’un million de jetons, compréhension d’images, appels d’outils et recherche web. Le fournisseur le positionne sur les tâches bureautiques fréquentes, la génération front-end et l’utilisation d’un ordinateur. Le taux de réussite de 74,9 % sur OSWorld 2.1 est une mesure communiquée par Tencent.",
+      "limites": "Le benchmark est une déclaration du fournisseur, pas une preuve indépendante de fiabilité sur les logiciels et règles métier d’une organisation. Les garanties de traitement des données doivent être vérifiées selon le mode d’accès.",
+      "impact": "À évaluer sur des tâches de navigateur et de génération front-end sans données réelles, avec permissions minimales et validation humaine avant toute action irréversible.",
+      "surveiller": "La disponibilité des poids et de l’API, les conditions d’hébergement, la région de traitement et les performances reproduites sur des tâches concrètes.",
+      "inclusion": "Nouveau modèle multimodal et agentique publié le 24 décembre, distinct des annonces de l’édition du 21 décembre.",
+      "vibeCoding": true,
+      "edition": "2026-12-28"
+    },
+    {
+      "id": "ling33-flash-2026-12-26",
+      "titre": "Ling-3.3-Flash : un modèle multimodal ouvert, mais pas léger à exploiter",
+      "categorie": "IA",
+      "angle": "Technique et recherche",
+      "acteur": "Ant Group / inclusionAI",
+      "produit": "Ling-3.3-Flash",
+      "evenement": "Publication des poids sous licence MIT",
+      "date": "2026-12-26",
+      "dateEvenement": "2026-12-25",
+      "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "sourcesComplementaires": [
+        "https://www.antgroup.com/en/news-media/press-releases/1798263000000",
+        "https://recipes.vllm.ai/inclusionAI/Ling-3.3-flash"
+      ],
+      "statut": "Vérifié",
+      "resume": "Ant Group annonce la publication de Ling-3.3-Flash sous licence MIT le 26 décembre. Hugging Face confirme les poids publics, environ 560 milliards de paramètres au total (25 milliards actifs par jeton), un contexte d’un million de jetons et des entrées texte, image et vidéo.",
+      "limites": "Les poids représentent plusieurs centaines de gigaoctets et les recettes de déploiement recommandent plusieurs GPU de classe centre de données. Les benchmarks revendiqués restent ceux du développeur.",
+      "impact": "Candidat à évaluer pour une équipe disposant déjà d’une infrastructure GPU et souhaitant maîtriser l’hébergement ; disproportionné pour un petit prototype ou PlayOff.",
+      "surveiller": "Le coût d’infrastructure, la licence, la maintenance, la consommation énergétique, la stabilité des recettes d’inférence et les évaluations indépendantes.",
+      "inclusion": "L’ouverture des poids et la licence MIT sont des faits nouveaux et vérifiables ; l’effort matériel évite de confondre open weights et exécution locale facile.",
+      "vibeCoding": true,
+      "edition": "2026-12-28"
+    },
+    {
+      "id": "n8n-assistant-38-2026-12-22",
+      "titre": "n8n améliore la préparation des workflows par son Assistant",
+      "categorie": "No-Code",
+      "angle": "No-code et automatisation",
+      "acteur": "n8n",
+      "produit": "Assistant n8n 3.8.0 et branche stable 2.50.20",
+      "evenement": "Préversion 3.8.0 et correctifs stables 2.50.20",
+      "date": "2026-12-22",
+      "dateEvenement": "2026-12-22",
+      "source": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.0",
+      "sourcesComplementaires": [
+        "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.20"
+      ],
+      "statut": "Expérimental",
+      "resume": "La branche 3.8.0 en préversion améliore la prise en compte du contexte pour les appels d’outils, la collecte des paramètres et la consultation du registre MCP avant de proposer une intégration alternative. Elle évite aussi d’afficher un succès lorsqu’aucune vérification n’a été effectuée. La version stable 2.50.20 du 24 décembre apporte des corrections ciblées, dont Content-MD5 sur les suppressions S3 et l’exigence d’une clé API pour le nœud Linear.",
+      "limites": "La branche 3.8.0 est une préversion. Les correctifs de la branche stable sont ciblés et ne constituent pas une nouvelle capacité majeure.",
+      "impact": "Un registre MCP consulté par l’assistant peut aider à trouver un connecteur existant, mais ne valide ni ses permissions ni la qualité des données. Tester la préversion sur une instance isolée.",
+      "surveiller": "Les notes de migration 3.x, les changements de comportement de l’Assistant et la sortie de préversion avant tout déploiement sur un workflow critique.",
+      "inclusion": "Évolution utile du comportement de l’assistant et de la recherche d’intégrations, distincte des nouveautés n8n couvertes dans les éditions précédentes.",
+      "vibeCoding": false,
+      "edition": "2026-12-28"
     }
   ]
 }
